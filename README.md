@@ -29,10 +29,10 @@ LIEN=$(r2-media put prise.m4a)
 
 ## L'ajouter à un dépôt
 
-Depuis GitHub :
+Depuis npm :
 
 ```bash
-npm install --save-dev github:nyro-assembly/r2-media
+npm install --save-dev r2-media
 npx r2-media put mon-fichier.m4a
 ```
 
