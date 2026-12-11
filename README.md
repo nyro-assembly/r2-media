@@ -6,8 +6,7 @@ Le fichier part dans le bucket R2. Le dépôt ou la page ne garde qu'une adresse
 `https://media.exemple.org/sugi/7737a5b44377899e/prise-jamai-1.m4a`. Le dépôt reste léger et le
 média ne dépend plus d'une machine.
 
-Prototype local, version 0.1.0. Aucune dépendance : Node 18 ou plus suffit. « r2-media » est un nom
-de travail, le nom définitif n'est pas encore choisi.
+Version 0.1.0, par Nyro (équipe A4), pour la G.Music Assembly. Aucune dépendance : Node 18 ou plus suffit.
 
 ## Ce que ça fait
 
@@ -30,17 +29,11 @@ LIEN=$(r2-media put prise.m4a)
 
 ## L'ajouter à un dépôt
 
-Aujourd'hui, depuis ce dossier local :
+Depuis GitHub :
 
 ```bash
-npm install --save-dev /home/gmusic/salix/repos/r2-media
+npm install --save-dev github:nyro-assembly/r2-media
 npx r2-media put mon-fichier.m4a
-```
-
-Quand le paquet aura son dépôt GitHub (nom et compte à choisir) :
-
-```bash
-npm install --save-dev github:<compte>/<nom-du-paquet>
 ```
 
 Depuis un dépôt Python ou un script shell, on appelle la commande :
