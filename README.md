@@ -123,3 +123,13 @@ envoie à R2.
 - fichiers de plus de 5 Gio moins 5 Mio, la limite d'un envoi unique chez R2 (il faudrait l'envoi en plusieurs parties) ;
 - liens privés temporaires (URL signées) pour un bucket non public ;
 - reprise d'un envoi interrompu.
+
+## DeepDiver : comprendre le plug
+
+Un DeepDiver (NotebookLM) explique le paquet et comment le brancher partout où
+on veut stocker quelque chose : vidéo explicative de 6 min 09, infographie du
+pipeline et rapport interactif.
+
+- Cahier DeepDiver : https://notebook.google.com/notebook/b2388781-211f-420f-a16c-255e5cfd1969
+- Guide, copie hébergée par r2-media lui-même : https://media.gmusicassembly.com/r2-media/5e9b58761fdb680f/deepdiver-r2-media-guide.html
+- Guide, texte Markdown : https://media.gmusicassembly.com/r2-media/0dacab196a53e117/deepdiver-r2-media-guide.md
