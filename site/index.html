@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Médiathèque de la G.Music Assembly</title>
+<meta name="description" content="Les médias de la G.Music Assembly, rangés par r2-media : un fichier, un lien qui ne change pas. Avec le DeepDiver qui explique le paquet.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230F7A6C'/%3E%3Crect x='3' y='7' width='10' height='2' fill='%23F3F5F8'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --paper: #F3F5F8;
+    --ink: #18243A;
+    --muted: #5B6577;
+    --ns: #6A4FB3;
+    --hash: #0F7A6C;
+    --rule: #D5DBE4;
+    --well: #E6EAF0;
+    --sans: "Avenir Next", Avenir, "Segoe UI", "Noto Sans", "Helvetica Neue", system-ui, sans-serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #16202E;
+      --ink: #E7ECF3;
+      --muted: #9AA6B8;
+      --ns: #B3A1F0;
+      --hash: #5CCFBE;
+      --rule: #2C3A4F;
+      --well: #1E2A3B;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.6 var(--sans);
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 3px solid var(--hash); outline-offset: 3px; border-radius: 2px; }
+
+  .site { margin: 0 0 3.5rem; color: var(--muted); font-size: 0.95rem; }
+  .site strong { color: var(--ink); font-weight: 600; }
+
+  h1 { font-size: clamp(2rem, 5.2vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; margin: 0 0 1rem; max-width: 18ch; }
+  h2 { font-size: 1.45rem; line-height: 1.25; font-weight: 600; margin: 0 0 0.75rem; }
+  p { margin: 0 0 1rem; max-width: 62ch; }
+  .lede { font-size: 1.12rem; color: var(--muted); }
+
+  /* The link, part by part. The colour of each part is its meaning. */
+  .anatomy { margin: 2.5rem 0 3.5rem; }
+  .anatomy a { display: flex; flex-wrap: wrap; align-items: flex-start; text-decoration: none; }
+  .seg { display: flex; flex-direction: column; padding-right: 0.1rem; }
+  .seg code {
+    font: 500 clamp(0.95rem, 2.1vw, 1.2rem)/1.3 var(--mono);
+    padding-bottom: 0.35rem;
+    border-bottom: 3px solid var(--rule);
+    white-space: nowrap;
+  }
+  .seg small { font-size: 0.85rem; color: var(--muted); padding: 0.45rem 0.9rem 0 0; line-height: 1.35; }
+  .seg.ns code { color: var(--ns); border-color: var(--ns); }
+  .seg.hash code { color: var(--hash); border-color: var(--hash); font-weight: 700; }
+  .seg.name code { border-color: var(--ink); }
+  .anatomy a:hover .seg code { border-bottom-width: 5px; padding-bottom: 0.225rem; }
+  .anatomy figcaption { font-size: 0.95rem; color: var(--muted); margin-top: 1.1rem; max-width: 62ch; }
+
+  section { border-top: 1px solid var(--rule); padding-top: 2.25rem; margin-top: 2.25rem; }
+
+  .media { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+  .media li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0 1.25rem; padding: 0.9rem 0; border-top: 1px solid var(--rule); }
+  .media li:last-child { border-bottom: 1px solid var(--rule); }
+  .media .kind { font-weight: 600; }
+  .media .what { color: var(--muted); }
+  .media .what a { color: var(--ink); font-weight: 500; }
+
+  pre {
+    background: var(--well);
+    border-left: 3px solid var(--hash);
+    padding: 1rem 1.25rem;
+    margin: 1.25rem 0;
+    overflow-x: auto;
+    font: 0.98rem/1.6 var(--mono);
+  }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin: 1.25rem 0 0; padding: 0; list-style: none; font-weight: 500; }
+
+  footer { margin-top: 3.5rem; color: var(--muted); font-size: 0.9rem; }
+
+  @media (max-width: 34rem) {
+    body { font-size: 16px; }
+    main { padding-top: 2rem; }
+    .anatomy a { flex-direction: column; }
+    .seg { flex-direction: row; align-items: baseline; gap: 0.75rem; }
+    .seg code { border-bottom: 0; border-left: 3px solid var(--rule); padding: 0.1rem 0 0.1rem 0.6rem; white-space: normal; word-break: break-all; }
+    .seg.ns code, .seg.hash code { border-color: currentColor; }
+    .seg.name code { border-color: var(--ink); }
+    .seg small { padding: 0; max-width: none; }
+    .anatomy a:hover .seg code { border-bottom-width: 0; padding-bottom: 0.1rem; }
+    .media li { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="site"><strong>media.gmusicassembly.com</strong>, la médiathèque de la G.Music Assembly</p>
+
+  <h1>Un fichier, un lien qui ne change pas.</h1>
+  <p class="lede">Les sons, vidéos et images de l'Assembly sont rangés ici par r2-media. Le dépôt git ne garde que le lien, et le lien contient l'empreinte du fichier&nbsp;: il désigne pour toujours les mêmes octets.</p>
+
+  <figure class="anatomy">
+    <a href="https://media.gmusicassembly.com/r2-media/5e9b58761fdb680f/deepdiver-r2-media-guide.html" aria-label="Ouvrir le guide du DeepDiver sur r2-media">
+      <span class="seg ns"><code>r2-media/</code><small>le dépôt</small></span>
+      <span class="seg hash"><code>5e9b58761fdb680f/</code><small>l'empreinte du contenu</small></span>
+      <span class="seg name"><code>deepdiver-r2-media-guide.html</code><small>le nom lisible</small></span>
+    </a>
+    <figcaption>Ce lien ouvre le guide du DeepDiver. Un seul octet changé dans le fichier donnerait une autre empreinte, donc un autre lien&nbsp;: l'ancien lien ne peut pas désigner un autre contenu.</figcaption>
+  </figure>
+
+  <section aria-labelledby="deepdiver">
+    <h2 id="deepdiver">Le DeepDiver sur r2-media</h2>
+    <p>Un cahier NotebookLM explique le paquet&nbsp;: à quoi il sert, comment le brancher dans un dépôt Node, Python ou shell, comment garder le jeton en sécurité, et ce qu'il ne fait pas encore.</p>
+    <ul class="media">
+      <li><span class="kind">Cahier</span><span class="what"><a href="https://notebook.google.com/notebook/b2388781-211f-420f-a16c-255e5cfd1969">Ouvrir le cahier DeepDiver</a> dans NotebookLM. Il contient la vidéo d'explication (6&nbsp;min&nbsp;09), l'infographie du pipeline et le rapport interactif.</span></li>
+      <li><span class="kind">Guide</span><span class="what"><a href="https://media.gmusicassembly.com/r2-media/5e9b58761fdb680f/deepdiver-r2-media-guide.html">Lire le guide</a>, servi depuis ce domaine (en anglais). Aussi <a href="https://media.gmusicassembly.com/r2-media/0dacab196a53e117/deepdiver-r2-media-guide.md">en Markdown</a>.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="installer">
+    <h2 id="installer">Ranger vos propres fichiers</h2>
+    <p>r2-media est un paquet npm sans dépendance, pour Node 18 ou plus.</p>
+<pre><code>npm install r2-media
+npx r2-media put prise.m4a</code></pre>
+    <p>La commande envoie le fichier dans votre bucket Cloudflare R2 et affiche son lien. Renvoyer le même fichier rend le même lien sans rien réenvoyer. La configuration (cinq valeurs et un jeton limité au bucket) est décrite dans le README.</p>
+    <ul class="links">
+      <li><a href="https://github.com/nyro-assembly/r2-media">Code source et README sur GitHub</a></li>
+      <li><a href="https://www.npmjs.com/package/r2-media">Paquet r2-media sur npm</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>r2-media, licence MIT, par Nyro (équipe A4) pour la G.Music Assembly.</p>
+  </footer>
+</main>
+</body>
+</html>

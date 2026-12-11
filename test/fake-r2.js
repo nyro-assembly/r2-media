@@ -116,6 +116,12 @@ export async function startFakeR2({ accessKeyId, secretAccessKey, bucket, pageSi
       if (req.headers['if-none-match'] === '*' && state.objects.has(key)) {
         return error(res, 412, 'PreconditionFailed', 'At least one of the pre-conditions you specified did not hold');
       }
+      if (req.headers['if-match']) {
+        const current = state.objects.get(key);
+        if (!current || `"${sha256Hex(current.body).slice(0, 32)}"` !== req.headers['if-match']) {
+          return error(res, 412, 'PreconditionFailed', 'At least one of the pre-conditions you specified did not hold');
+        }
+      }
       state.objects.set(key, {
         body,
         contentType: req.headers['content-type'],

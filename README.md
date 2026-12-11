@@ -140,3 +140,10 @@ pipeline et rapport interactif.
 - Cahier DeepDiver : https://notebook.google.com/notebook/b2388781-211f-420f-a16c-255e5cfd1969
 - Guide, copie hébergée par r2-media lui-même : https://media.gmusicassembly.com/r2-media/5e9b58761fdb680f/deepdiver-r2-media-guide.html
 - Guide, texte Markdown : https://media.gmusicassembly.com/r2-media/0dacab196a53e117/deepdiver-r2-media-guide.md
+- Page d'accueil du domaine, qui présente le paquet et le DeepDiver : https://media.gmusicassembly.com/index.html
+
+La page d'accueil vient de `site/index.html` et se publie avec `node scripts/web.js home` (clé
+`index.html`, cache de 5 minutes, car la page change). Le guide HTML avait été envoyé avec 0.1.0, en
+`application/octet-stream` : `node scripts/web.js retype` l'a renvoyé sous la même clé, mêmes
+octets, en `text/html`, donc le lien n'a pas changé. Ces deux écritures ne sont pas dans le paquet
+npm, et `r2-media put` refuse toujours d'écraser une clé.
