@@ -1,0 +1,5 @@
+node_modules/
+*.tgz
+r2.env
+*.env
+!r2.env.example

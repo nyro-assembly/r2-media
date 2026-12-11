@@ -1,0 +1,25 @@
+{
+  "name": "r2-media",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Store a media file in Cloudflare R2 and keep only its stable link. No dependency.",
+  "type": "module",
+  "bin": {
+    "r2-media": "bin/r2-media.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "r2.env.example"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  }
+}
