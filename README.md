@@ -6,7 +6,7 @@ Le fichier part dans le bucket R2. Le dépôt ou la page ne garde qu'une adresse
 `https://media.exemple.org/sugi/7737a5b44377899e/prise-jamai-1.m4a`. Le dépôt reste léger et le
 média ne dépend plus d'une machine.
 
-Version 0.1.0, par Nyro (équipe A4), pour la G.Music Assembly. Aucune dépendance : Node 18 ou plus suffit.
+Version 0.1.1, par Nyro (équipe A4), pour la G.Music Assembly. Aucune dépendance : Node 18 ou plus suffit.
 
 ## Ce que ça fait
 
@@ -96,6 +96,13 @@ L'empreinte du contenu est dans la clé. Conséquences :
 
 Chaque objet porte aussi son sha256 complet (métadonnée), ce qui permet à `verify` de contrôler le
 fichier sans le télécharger.
+
+## Le type des fichiers
+
+Le type envoyé à R2 (`Content-Type`) vient de l'extension : audio, vidéo, image, texte, et depuis
+0.1.1 les fichiers web (`.html`, `.htm`, `.css`, `.js`, `.mjs`, `.json`, `.xml`, `.ico`). Une page
+`.html` est donc affichée par le navigateur au lieu d'être téléchargée. Une extension inconnue part
+en `application/octet-stream`.
 
 ## Le lien public
 

@@ -100,6 +100,15 @@ const TYPES = {
   '.json': 'application/json',
   '.vtt': 'text/vtt; charset=utf-8',
   '.srt': 'application/x-subrip',
+  // Web files: a browser renders these only when the type says so.
+  // Stored as application/octet-stream, an .html page is downloaded instead.
+  '.html': 'text/html; charset=utf-8',
+  '.htm': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.ico': 'image/x-icon',
 };
 
 export function contentTypeFor(filename) {

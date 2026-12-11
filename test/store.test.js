@@ -45,6 +45,18 @@ test('put stores the file and returns a link built from the content hash', async
   assert.equal(stored.cacheControl, CACHE_CONTROL);
 });
 
+test('put sends an .html page as text/html, under its fingerprint key', async (t) => {
+  const { fake, store } = await setup(t);
+  const bytes = Buffer.from('<!doctype html><title>guide</title>');
+  const r = await store.put(mediaFile('DeepDiver guide.html', bytes));
+  const sha = sha256Hex(bytes);
+  assert.equal(r.key, `sugi/${sha.slice(0, 16)}/deepdiver-guide.html`);
+  assert.equal(r.contentType, 'text/html; charset=utf-8');
+  const stored = fake.objects.get(r.key);
+  assert.equal(stored.contentType, 'text/html; charset=utf-8');
+  assert.equal(stored.cacheControl, CACHE_CONTROL);
+});
+
 test('putting the same bytes again reuses the object: one PUT only, same link', async (t) => {
   const { fake, store } = await setup(t);
   const file = mediaFile('a.mp3', 'same bytes');

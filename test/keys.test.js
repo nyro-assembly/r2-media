@@ -55,3 +55,14 @@ test('contentTypeFor', () => {
   assert.equal(contentTypeFor('clip.webm'), 'video/webm');
   assert.equal(contentTypeFor('x.unknown'), 'application/octet-stream');
 });
+
+test('contentTypeFor labels web files so a browser renders them', () => {
+  assert.equal(contentTypeFor('deepdiver-r2-media-guide.html'), 'text/html; charset=utf-8');
+  assert.equal(contentTypeFor('INDEX.HTM'), 'text/html; charset=utf-8');
+  assert.equal(contentTypeFor('style.css'), 'text/css; charset=utf-8');
+  assert.equal(contentTypeFor('app.js'), 'text/javascript; charset=utf-8');
+  assert.equal(contentTypeFor('module.mjs'), 'text/javascript; charset=utf-8');
+  assert.equal(contentTypeFor('data.json'), 'application/json');
+  assert.equal(contentTypeFor('feed.xml'), 'application/xml; charset=utf-8');
+  assert.equal(contentTypeFor('favicon.ico'), 'image/x-icon');
+});
