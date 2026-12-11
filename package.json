@@ -21,5 +21,22 @@
   },
   "scripts": {
     "test": "node --test \"test/*.test.js\""
-  }
+  },
+  "author": "Nyro (nyro-assembly), for the G.Music Assembly",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nyro-assembly/r2-media.git"
+  },
+  "homepage": "https://github.com/nyro-assembly/r2-media#readme",
+  "bugs": {
+    "url": "https://github.com/nyro-assembly/r2-media/issues"
+  },
+  "keywords": [
+    "cloudflare",
+    "r2",
+    "media",
+    "storage",
+    "upload",
+    "s3"
+  ]
 }
